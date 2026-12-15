@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>إلى أريج ❤️</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;
+ display:flex;align-items:center;justify-content:center;
+ background:linear-gradient(135deg,#ffb6c9,#ffe0e9,#f8b6d0);
+ font-family:Tahoma,Arial;text-align:center;
+ color:#9d2855;overflow:hidden;padding:20px
+}
+.card{
+ background:#fff8fa;padding:30px 22px;
+ border-radius:25px;width:100%;max-width:420px;
+ box-shadow:0 10px 40px #b94c7440;
+ position:relative;z-index:2
+}
+h1{font-size:30px}
+p{line-height:2;font-size:17px}
+button{
+ background:#e74780;color:white;border:0;
+ padding:14px 25px;border-radius:30px;
+ font-size:17px;cursor:pointer;margin-top:15px
+}
+#message{display:none;animation:show 1s}
+.heart{font-size:55px;animation:beat 1s infinite}
+@keyframes beat{50%{transform:scale(1.2)}}
+@keyframes show{from{opacity:0;transform:translateY(20px)}
+to{opacity:1;transform:translateY(0)}}
+.petal{
+ position:fixed;top:-30px;font-size:23px;
+ animation:fall 6s linear infinite;z-index:1
+}
+@keyframes fall{
+ to{transform:translateY(110vh) rotate(360deg)}
+}
+</style>
+</head>
+<body>
+<div class="card">
+ <div class="heart">❤️</div>
+ <h1>إلى أريج الجميلة</h1>
+ <p>فيه رسالة صغيرة من شخص نفسه يشوف ابتسامتك تاني...</p>
+ <button onclick="openGift()">افتحي هديتك 🎁</button>
+
+ <div id="message">
+  <h1>يا أريج ❤️</h1>
+  <p>
+   أنا عارف إني زعلتك، وصدقيني آخر حاجة كنت أتمناها
+   إني أكون سبب في زعلك.
+   <br><br>
+   أنا مش داخل أبرر لنفسي ولا أقلل من إحساسك،
+   أنا داخل أقولك إني آسف من قلبي.
+   <br><br>
+   إنتِ مش شخص عادي في حياتي،
+   إنتِ حد غالي عليا جدًا، وابتسامتك تفرق معايا.
+   <br><br>
+   يمكن الكلام مش كفاية يصلّح اللي حصل،
+   بس أنا مستعد أسمعك وأفهم زعلك
+   وأثبتلك بأفعالي إني عايز أكون أحسن.
+   <br><br>
+   مش هطلب منك تنسي زعلك في لحظة،
+   بس أتمنى تديني فرصة أصلّح اللي حصل.
+   <br><br>
+   بحبك يا أريج، وآسف من قلبي ❤️
+  </p>
+  <div class="heart">💗</div>
+  <h2>ممكن نبدأ من جديد؟ 🥺</h2>
+ </div>
+</div>
+
+<script>
+function openGift(){
+ document.getElementById("message").style.display="block";
+ document.querySelector("button").style.display="none";
+ for(let i=0;i<30;i++){
+  let x=document.createElement("div");
+  x.className="petal";
+  x.innerHTML=["❤️","💕","🌸","💗"][Math.floor(Math.random()*4)];
+  x.style.left=Math.random()*100+"vw";
+  x.style.animationDelay=Math.random()*4+"s";
+  document.body.appendChild(x);
+ }
+}
+</script>
+</body>
+</html>
